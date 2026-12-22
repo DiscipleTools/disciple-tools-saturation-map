@@ -38,6 +38,24 @@ window.get_activity_data = (grid_id) => {
     })
 }
 
+/* Slide-in panels: a <dialog class="slide-panel"> (or "info-dialog" for a centered pop-up) opened with data-panel-open="id" and closed with data-panel-close, a click outside it or Escape. */
+document.addEventListener('click', (e) => {
+  const opener = e.target.closest('[data-panel-open]')
+  if ( opener ) {
+    document.getElementById( opener.dataset.panelOpen ).showModal()
+    return
+  }
+  const panel = e.target.closest('dialog.slide-panel, dialog.info-dialog')
+  if ( !panel ) {
+    return
+  }
+  const box = panel.getBoundingClientRect()
+  const outside = e.target === panel && ( e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom )
+  if ( outside || e.target.closest('[data-panel-close]') ) {
+    panel.close()
+  }
+})
+
 /* Document Ready && Precache */
 jQuery(document).ready(function($){
 
@@ -59,9 +77,8 @@ jQuery(document).ready(function($){
         #map {
             height: ${window.innerHeight}px !important;
         }
-        .off-canvas.position-right {
+        #offCanvasNestedPush {
             width:${slider_width}px;
-            background-color:white;
         }
         #initialize-screen {
             height: ${window.innerHeight}px !important;
@@ -84,9 +101,8 @@ jQuery(document).ready(function($){
         #map {
             height: ${window.innerHeight-60}px !important;
         }
-        .off-canvas.position-right {
+        #offCanvasNestedPush {
             width:${slider_width}px;
-            background-color:white;
         }
         #initialize-screen {
             height: ${window.innerHeight-60}px !important;
@@ -413,7 +429,7 @@ function load_map() {
                 }
               })
 
-            $('#offCanvasNestedPush').foundation('toggle', e);
+            document.getElementById('offCanvasNestedPush').showModal()
           });
 
         })
