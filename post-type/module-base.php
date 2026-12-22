@@ -115,7 +115,7 @@ class DT_Saturation_Map_Orgs_Base extends DT_Module_Base {
             foreach( $fields['organizations'] as $key => $field ) {
                 if ( 'list_type_' === substr( $key, 0, 10 ) ) {
                     $list_types[$key] = [
-                        'label' => $field['name'],
+                        'label' => $field['name'] ?? null,
                         'description' => '',
                         'color' => '#4CAF50'
                     ];
@@ -567,7 +567,7 @@ class DT_Saturation_Map_Orgs_Base extends DT_Module_Base {
                             $filters["filters"][] = [
                                 "ID" => 'my_update_needed',
                                 "tab" => 'assigned_to_me',
-                                "name" => $fields["requires_update"]["name"],
+                                "name" => $fields["requires_update"]["name"] ?? null,
                                 "query" => [
                                     'assigned_to' => [ 'me' ],
                                     'status' => [ 'active' ],
@@ -631,7 +631,7 @@ class DT_Saturation_Map_Orgs_Base extends DT_Module_Base {
                                 $filters["filters"][] = [
                                     "ID" => 'all_update_needed',
                                     "tab" => 'all',
-                                    "name" => $fields["requires_update"]["name"],
+                                    "name" => $fields["requires_update"]["name"] ?? null,
                                     "query" => [
                                         'status' => [ 'active' ],
                                         'requires_update' => [ true ],
