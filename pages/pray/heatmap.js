@@ -5,7 +5,32 @@ if(/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine
   isMobile = true;
 }
 
+/* Slide-in panels: a <dialog class="slide-panel"> opened with data-panel-open="id" and closed with data-panel-close, a click outside it or Escape. */
+document.addEventListener('click', (e) => {
+  const opener = e.target.closest('[data-panel-open]')
+  if ( opener ) {
+    document.getElementById( opener.dataset.panelOpen ).showModal()
+    return
+  }
+  const panel = e.target.closest('dialog.slide-panel')
+  if ( !panel ) {
+    return
+  }
+  const box = panel.getBoundingClientRect()
+  const outside = e.target === panel && ( e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom )
+  if ( outside || e.target.closest('[data-panel-close]') ) {
+    panel.close()
+  }
+})
+
 jQuery(document).ready(function($){
+
+  /* Browsers only close modal dialogs on Escape, and this panel leaves the map usable. */
+  jQuery('#offcanvas_location_details').on('keydown', function(e){
+    if ( e.key === 'Escape' ) {
+      this.close()
+    }
+  })
 
   window.get_page = (action) => {
     return jQuery.ajax({
@@ -364,7 +389,7 @@ jQuery(document).ready(function($){
     let div = jQuery('#grid_details_content')
     div.empty().html(`<span class="loading-spinner active"></span>`)
 
-    jQuery('#offcanvas_location_details').foundation('open')
+    document.getElementById('offcanvas_location_details').show()
 
     window.get_data_page( 'get_grid_details', {grid_id: grid_id} )
       .done(function(response){

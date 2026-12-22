@@ -149,7 +149,7 @@ class Disciple_Tools_Saturation_Map_Stats_Big_Map extends DT_Magic_Url_Base
                             </ul>
                         </div>
                         <div class="cell small-3 large-4 hide-for-large" style="text-align:right;">
-                            <button type="button" data-toggle="offcanvas_menu"><i class="ion-navicon three-em"></i></button>
+                            <button type="button" data-panel-open="offcanvas_menu" aria-label="Menu"><i class="ion-navicon three-em"></i></button>
                         </div>
                     </div>
                 </div>
@@ -157,7 +157,7 @@ class Disciple_Tools_Saturation_Map_Stats_Big_Map extends DT_Magic_Url_Base
                 <div id='map'></div>
                 <div id="foot_block">
                     <div class="grid-x grid-padding-x">
-                        <div class="cell center"><button type="button" data-toggle="offcanvas_stats"><i class="ion-chevron-up two-em"></i></button></div>
+                        <div class="cell center"><button type="button" data-panel-open="offcanvas_stats" aria-label="Stats"><i class="ion-chevron-up two-em"></i></button></div>
                         <div class="cell small-6 medium-3 center"><strong>Warriors</strong> <i class="fi-marker" style="color:blue;"></i><br><span class="one-em"><?php echo esc_html( $lap_stats['participants'] ) ?></span></div>
                         <div class="cell small-6 medium-3 center"><strong>Minutes Prayed</strong><br><span class="one-em"><?php echo esc_html( $lap_stats['minutes_prayed'] ) ?></span></div>
                         <div class="cell small-6 medium-3 center"><strong>World Prayer Coverage</strong><br><span class="one-em"><?php echo esc_html( $finished_laps ) ?> times</span></div>
@@ -166,8 +166,8 @@ class Disciple_Tools_Saturation_Map_Stats_Big_Map extends DT_Magic_Url_Base
                 </div>
             </div>
         </div>
-        <div class="off-canvas position-right" id="offcanvas_menu" data-close-on-click="true" data-off-canvas>
-            <button type="button" data-toggle="offcanvas_menu"><i class="ion-chevron-right two-em"></i></button>
+        <dialog class="slide-panel slide-panel-right" id="offcanvas_menu" aria-label="Menu">
+            <button type="button" data-panel-close aria-label="Close"><i class="ion-chevron-right two-em"></i></button>
             <hr>
             <ul class="navbar-nav two-em">
                 <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
@@ -184,14 +184,14 @@ class Disciple_Tools_Saturation_Map_Stats_Big_Map extends DT_Magic_Url_Base
                 <li class="nav-item"><a class="nav-link" href="/race_app/big_map/">Big Map</a></li>
                 <li class="nav-item"><a class="nav-link" href="/race_app/big_list/">Big List</a></li>
             </ul>
-        </div>
-        <div class="off-canvas position-right " id="offcanvas_location_details" data-close-on-click="true" data-content-overlay="false" data-off-canvas>
-            <button type="button" data-toggle="offcanvas_location_details"><i class="ion-chevron-right three-em"></i></button>
+        </dialog>
+        <dialog class="slide-panel slide-panel-right" id="offcanvas_location_details" aria-label="Location details">
+            <button type="button" data-panel-close aria-label="Close"><i class="ion-chevron-right three-em"></i></button>
             <hr>
             <div class="grid-x grid-padding-x" id="grid_details_content"></div>
-        </div>
-        <div class="off-canvas position-bottom" id="offcanvas_stats" data-close-on-click="true" data-off-canvas>
-            <div class="center"><button type="button" data-toggle="offcanvas_stats"><i class="ion-chevron-down three-em"></i></button></div>
+        </dialog>
+        <dialog class="slide-panel slide-panel-bottom" id="offcanvas_stats" aria-label="Stats">
+            <div class="center"><button type="button" data-panel-close aria-label="Close"><i class="ion-chevron-down three-em"></i></button></div>
             <hr>
             <div class="grid-x grid-padding-x center">
                 <div class="cell">
@@ -215,7 +215,7 @@ class Disciple_Tools_Saturation_Map_Stats_Big_Map extends DT_Magic_Url_Base
                     <p class="stats-figure"><?php echo esc_html( $lap_stats['time_elapsed'] ) ?></p>
                 </div>
             </div>
-        </div>
+        </dialog>
         <?php
     }
 
