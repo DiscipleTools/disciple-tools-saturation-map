@@ -154,28 +154,30 @@ class PG_Custom_Prayer_App_Map extends PG_Custom_Prayer_App {
             </div>
         </div>
         <dialog class="slide-panel slide-panel-right" id="offcanvas_menu" aria-label="Menu">
-            <button type="button" data-panel-close aria-label="Close"><i class="ion-chevron-right three-em"></i></button>
-            <hr>
-            <ul class="navbar-nav two-em">
-                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="/#section-about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="/#section-challenge">Challenge</a></li>
-                <li class="nav-item"><a class="nav-link" href="/#section-lap">Status</a></li>
-                <li class="nav-item"><a class="nav-link btn smoothscroll pb_outline-dark" style="text-transform: capitalize;" href="/newest/lap/">Start Praying</a></li>
-            </ul>
-            <hr>
-            <ul class="navbar-nav two-em">
-                <li class="nav-item"><a class="nav-link" href="/race_app/big_list/">Big List</a></li>
-                <li class="nav-item"><a class="nav-link" href="/race_app/big_map/">Big Map</a></li>
-            </ul>
-            <div class="show-for-small-only">
-                <hr>
+            <div class="slide-panel-header">
+                <span class="slide-panel-title">Menu</span>
+                <button class="slide-panel-close" type="button" data-panel-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
             </div>
+            <ul class="slide-panel-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/#section-about">About</a></li>
+                <li><a href="/#section-challenge">Challenge</a></li>
+                <li><a href="/#section-lap">Status</a></li>
+                <li><hr></li>
+                <li><a href="/newest/lap/">Start Praying</a></li>
+                <li><hr></li>
+                <li><a href="/race_app/big_list/">Big List</a></li>
+                <li><a href="/race_app/big_map/">Big Map</a></li>
+            </ul>
         </dialog>
         <dialog class="slide-panel slide-panel-right" id="offcanvas_location_details" aria-label="Location details">
-            <button type="button" data-panel-close aria-label="Close"><i class="ion-chevron-right three-em"></i></button>
-            <hr>
-            <div class="grid-x grid-padding-x" id="grid_details_content"></div>
+            <div class="slide-panel-header">
+                <span class="slide-panel-title">Location details</span>
+                <button class="slide-panel-close" type="button" data-panel-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="slide-panel-body">
+                <div class="grid-x grid-padding-x" id="grid_details_content"></div>
+            </div>
         </dialog>
         <!-- report modal -->
         <div class="reveal " id="correction_modal" data-v-offset="10px;" data-reveal>
@@ -205,46 +207,50 @@ class PG_Custom_Prayer_App_Map extends PG_Custom_Prayer_App {
             </button>
         </div>
         <dialog class="slide-panel slide-panel-bottom" id="offcanvas_stats" aria-label="Stats">
-            <div class="center"><button type="button" data-panel-close aria-label="Close"><i class="ion-chevron-down three-em"></i></button></div>
-            <hr>
-            <div class="grid-x grid-padding-x center">
-                <div class="cell">
-                    <span class="three-em">Lap <?php echo esc_html( $lap_stats['lap_number'] ) ?></span>
-                    <hr>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">Warriors</p>
-                    <p class="stats-figure warriors">0</p>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">Minutes Prayed</p>
-                    <p class="stats-figure minutes_prayed">0</p>
-                </div>
+            <div class="slide-panel-header">
+                <span class="slide-panel-title">Stats</span>
+                <button class="slide-panel-close" type="button" data-panel-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="slide-panel-body">
+                <div class="grid-x grid-padding-x center">
+                    <div class="cell">
+                        <span class="three-em">Lap <?php echo esc_html( $lap_stats['lap_number'] ) ?></span>
+                        <hr>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">Warriors</p>
+                        <p class="stats-figure warriors">0</p>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">Minutes Prayed</p>
+                        <p class="stats-figure minutes_prayed">0</p>
+                    </div>
 
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">Completed Locations</p>
-                    <p class="stats-figure completed">0</p>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">Remaining Locations</p>
-                    <p class="stats-figure remaining">0</p>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">World Coverage</p>
-                    <p class="stats-figure"><span class="completed_percent">0</span>%</p>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">Pace of Lap</p>
-                    <p class="stats-figure time_elapsed">0</p>
-                </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">Completed Locations</p>
+                        <p class="stats-figure completed">0</p>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">Remaining Locations</p>
+                        <p class="stats-figure remaining">0</p>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">World Coverage</p>
+                        <p class="stats-figure"><span class="completed_percent">0</span>%</p>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">Pace of Lap</p>
+                        <p class="stats-figure time_elapsed">0</p>
+                    </div>
 
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">Start Time</p>
-                    <p class="stats-figure start_time">0</p>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">End Time</p>
-                    <p class="stats-figure end_time">0</p>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">Start Time</p>
+                        <p class="stats-figure start_time">0</p>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">End Time</p>
+                        <p class="stats-figure end_time">0</p>
+                    </div>
                 </div>
             </div>
         </dialog>

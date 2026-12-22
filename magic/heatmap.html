@@ -74,11 +74,14 @@
 
 <!-- modal -->
 <dialog class="slide-panel slide-panel-right" id="offCanvasNestedPush" aria-labelledby="modal_tile">
+    <div class="slide-panel-header">
+        <h1 class="slide-panel-title" id="modal_tile"></h1>
+        <button class="slide-panel-close" type="button" data-panel-close aria-label="Close panel"><span aria-hidden="true">&times;</span></button>
+    </div>
     <div class="grid-x" id="canvas_panel">
         <div class="cell">
             <div class="grid-x">
                 <div class="cell">
-                    <h1 id="modal_tile"></h1>
                     <h3>Population: <span id="modal_population">0</span></h3>
                 </div>
             </div>
@@ -155,7 +158,4 @@
             </div>
         </div>
     </div>
-    <button class="close-button" data-panel-close aria-label="Close panel" type="button">
-        <span aria-hidden="true">&times;</span>
-    </button>
 </dialog>

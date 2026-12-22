@@ -167,52 +167,58 @@ class Disciple_Tools_Saturation_Map_Stats_Big_Map extends DT_Magic_Url_Base
             </div>
         </div>
         <dialog class="slide-panel slide-panel-right" id="offcanvas_menu" aria-label="Menu">
-            <button type="button" data-panel-close aria-label="Close"><i class="ion-chevron-right two-em"></i></button>
-            <hr>
-            <ul class="navbar-nav two-em">
-                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="/#section-about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="/#section-challenge">Challenge</a></li>
-                <li class="nav-item"><a class="nav-link" href="/#section-lap">Status</a></li>
-            </ul>
-            <hr>
-            <ul class="navbar-nav two-em">
-                <li class="nav-item"><a class="nav-link btn smoothscroll pb_outline-dark" style="text-transform: capitalize;" href="/newest/lap/">Start Praying</a></li>
-            </ul>
-            <hr>
-            <ul class="navbar-nav two-em">
-                <li class="nav-item"><a class="nav-link" href="/race_app/big_map/">Big Map</a></li>
-                <li class="nav-item"><a class="nav-link" href="/race_app/big_list/">Big List</a></li>
+            <div class="slide-panel-header">
+                <span class="slide-panel-title">Menu</span>
+                <button class="slide-panel-close" type="button" data-panel-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <ul class="slide-panel-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/#section-about">About</a></li>
+                <li><a href="/#section-challenge">Challenge</a></li>
+                <li><a href="/#section-lap">Status</a></li>
+                <li><hr></li>
+                <li><a href="/newest/lap/">Start Praying</a></li>
+                <li><hr></li>
+                <li><a href="/race_app/big_map/" aria-current="page">Big Map</a></li>
+                <li><a href="/race_app/big_list/">Big List</a></li>
             </ul>
         </dialog>
         <dialog class="slide-panel slide-panel-right" id="offcanvas_location_details" aria-label="Location details">
-            <button type="button" data-panel-close aria-label="Close"><i class="ion-chevron-right three-em"></i></button>
-            <hr>
-            <div class="grid-x grid-padding-x" id="grid_details_content"></div>
+            <div class="slide-panel-header">
+                <span class="slide-panel-title">Location details</span>
+                <button class="slide-panel-close" type="button" data-panel-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="slide-panel-body">
+                <div class="grid-x grid-padding-x" id="grid_details_content"></div>
+            </div>
         </dialog>
         <dialog class="slide-panel slide-panel-bottom" id="offcanvas_stats" aria-label="Stats">
-            <div class="center"><button type="button" data-panel-close aria-label="Close"><i class="ion-chevron-down three-em"></i></button></div>
-            <hr>
-            <div class="grid-x grid-padding-x center">
-                <div class="cell">
-                    <span class="three-em lap-title">Big Map</span>
-                    <hr>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">Warriors</p>
-                    <p class="stats-figure"><?php echo esc_html( $lap_stats['participants'] ) ?></p>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">Minutes Prayed</p>
-                    <p class="stats-figure"><?php echo esc_html( $lap_stats['minutes_prayed'] ) ?></p>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">World Prayer Coverage</p>
-                    <p class="stats-figure"><?php echo esc_html( $finished_laps ) ?> times</p>
-                </div>
-                <div class="cell small-6 medium-3">
-                    <p class="stats-title">Pace</p>
-                    <p class="stats-figure"><?php echo esc_html( $lap_stats['time_elapsed'] ) ?></p>
+            <div class="slide-panel-header">
+                <span class="slide-panel-title">Stats</span>
+                <button class="slide-panel-close" type="button" data-panel-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="slide-panel-body">
+                <div class="grid-x grid-padding-x center">
+                    <div class="cell">
+                        <span class="three-em lap-title">Big Map</span>
+                        <hr>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">Warriors</p>
+                        <p class="stats-figure"><?php echo esc_html( $lap_stats['participants'] ) ?></p>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">Minutes Prayed</p>
+                        <p class="stats-figure"><?php echo esc_html( $lap_stats['minutes_prayed'] ) ?></p>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">World Prayer Coverage</p>
+                        <p class="stats-figure"><?php echo esc_html( $finished_laps ) ?> times</p>
+                    </div>
+                    <div class="cell small-6 medium-3">
+                        <p class="stats-title">Pace</p>
+                        <p class="stats-figure"><?php echo esc_html( $lap_stats['time_elapsed'] ) ?></p>
+                    </div>
                 </div>
             </div>
         </dialog>
